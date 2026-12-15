@@ -39,7 +39,8 @@ document.querySelector("#custom-reset").addEventListener("click", async () => {
 		<h2 class="m-section__title">Demo</h2>
 
 		<p>
-			You should see the banner at the bottom of your screen, and can use the reset button below anytime.
+			You should see the banner at the bottom of your screen, and can use the reset button below
+			anytime.
 		</p>
 
 		<div class="demo__blocks">
@@ -72,7 +73,7 @@ document.querySelector("#custom-reset").addEventListener("click", async () => {
 	<section class="m-section">
 		<h2 class="m-section__title">The code</h2>
 
-		<Code code={demoCode}/>
+		<Code code={demoCode} />
 	</section>
 
 	<BannerTemplate />
@@ -135,7 +136,8 @@ document.querySelector("#custom-reset").addEventListener("click", async () => {
 <script>
 	import { createCookiesBanner } from "cookies-eu-banner";
 
-	document.querySelector<HTMLSpanElement>("#dnt-state")!.innerText = navigator.doNotTrack === "1" ? "Enabled" : "Disabled";
+	document.querySelector<HTMLSpanElement>("#dnt-state")!.innerText =
+		navigator.doNotTrack === "1" ? "Enabled" : "Disabled";
 
 	const consentCookieName = "demoConsent";
 	const cookiesBanner = createCookiesBanner({
@@ -157,7 +159,9 @@ document.querySelector("#custom-reset").addEventListener("click", async () => {
 		setTimeout(() => {
 			// Cookie value
 			const cookieValue = cookiesBanner.getCookie(consentCookieName);
-			document.querySelector<HTMLSpanElement>("#cookie-value")!.innerText = cookieValue ? `"${cookieValue}"` : "undefined";
+			document.querySelector<HTMLSpanElement>("#cookie-value")!.innerText = cookieValue
+				? `"${cookieValue}"`
+				: "undefined";
 
 			// Has consent
 			const hasConsent = cookiesBanner.hasConsent();

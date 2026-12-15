@@ -7,29 +7,15 @@ import CardGrid from "../../components/CardGrid.astro";
 const docHome = await getDoc("docs");
 ---
 
-<DocsLayout
-	doc={docHome}
->
+<DocsLayout doc={docHome}>
 	<CardGrid>
-		<CardLink
-			href="./get-started/"
-			icon="ui/documentation"
-			secondary
-		>
+		<CardLink href="./get-started/" icon="ui/documentation" secondary>
 			Get Started
 		</CardLink>
-		<CardLink
-			href="../demo/"
-			icon="ui/demo"
-			secondary
-		>
+		<CardLink href="../demo/" icon="ui/demo" secondary>
 			Demo
 		</CardLink>
-		<CardLink
-			href="../#donate"
-			icon="ui/star"
-			secondary
-		>
+		<CardLink href="../#donate" icon="ui/star" secondary>
 			Donate
 		</CardLink>
 	</CardGrid>

@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import VerticalCard from "../components/VerticalCard.astro";
 
@@ -30,81 +30,51 @@ import CardLink from "../components/CardLink.astro";
 		</h2>
 
 		<div class="m-hero__links">
-			<CardLink
-				href="./documentation/get-started/"
-				icon="ui/documentation"
-			>
+			<CardLink href="./documentation/get-started/" icon="ui/documentation">
 				Get started
 			</CardLink>
-			<CardLink
-				href="./demo/"
-				icon="ui/demo"
-			>
+			<CardLink href="./demo/" icon="ui/demo">
 				Try it live
 			</CardLink>
 		</div>
 	</section>
 
 	<section class="m-section home-vertical-cards">
-		<VerticalCard
-			icon="ui/compliant"
-			title="GDPR compliant"
-		>
+		<VerticalCard icon="ui/compliant" title="GDPR compliant">
 			This library matches requirements of European Commission and CNIL.
 		</VerticalCard>
 
-		<VerticalCard
-			icon="ui/optimization"
-			title="Lightweight & Simple"
-		>
-			Just 1kb of vanilla JavaScript.
-			You can apply any style you want on this banner.
+		<VerticalCard icon="ui/optimization" title="Lightweight & Simple">
+			Just 1kb of vanilla JavaScript. You can apply any style you want on this banner.
 		</VerticalCard>
 
-		<VerticalCard
-			icon="ui/stars-ai"
-			title="Optimized for SEO & AI"
-		>
-			The banner is only shown to human users:
-			it will not appear in the description of any of your pages.
+		<VerticalCard icon="ui/stars-ai" title="Optimized for SEO & AI">
+			The banner is only shown to human users: it will not appear in the description of any of your
+			pages.
 		</VerticalCard>
 
-		<VerticalCard
-			icon="ui/code"
-			title="Fully typed"
-		>
-			The library is shipped with types included. <br>
+		<VerticalCard icon="ui/code" title="Fully typed">
+			The library is shipped with types included. <br />
 			Written in TypeScript.
 		</VerticalCard>
 
-		<VerticalCard
-			icon="ui/software"
-			title="Headless alternative"
-		>
-			Go beyond the default UI implementation using direct access to the core logic.
-			See <a href="./documentation/headless/">Headless documentation</a>.
+		<VerticalCard icon="ui/software" title="Headless alternative">
+			Go beyond the default UI implementation using direct access to the core logic. See{" "}
+			<a href="./documentation/headless/">Headless documentation</a>.
 		</VerticalCard>
 	</section>
 
 	<section id="donate" class="m-donate">
 		<h3 class="m-donate__title">Support the project</h3>
 		<p>
-			Cookies EU banner is an MIT-licensed open source project and completely free to use.
-			You can thank me or support it's ongoing development by making a donation.
+			Cookies EU banner is an MIT-licensed open source project and completely free to use. You can
+			thank me or support it's ongoing development by making a donation.
 		</p>
 		<div class="m-donate__links">
-			<CardLink
-				href="https://www.patreon.com/alexandredemode"
-				icon="socials/patreon"
-				secondary
-			>
+			<CardLink href="https://www.patreon.com/alexandredemode" icon="socials/patreon" secondary>
 				Be a sponsor on Patreon
 			</CardLink>
-			<CardLink
-				href="https://www.paypal.me/demodealexandre/20eur"
-				icon="socials/paypal"
-				secondary
-			>
+			<CardLink href="https://www.paypal.me/demodealexandre/20eur" icon="socials/paypal" secondary>
 				Donate via PayPal
 			</CardLink>
 		</div>
@@ -131,7 +101,7 @@ import CardLink from "../components/CardLink.astro";
 		font-size: 1.8rem;
 
 		@media (min-width: variables.$breakpoint-desktop) {
- 			font-size: 2.4rem;
+			font-size: 2.4rem;
 		}
 	}
 

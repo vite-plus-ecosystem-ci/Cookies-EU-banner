@@ -5,13 +5,9 @@ import type { HTMLAttributes } from "astro/types";
 type Props = {
 	icon: string;
 	title: string;
-} & HTMLAttributes<"div">
+} & HTMLAttributes<"div">;
 
-const {
-	icon,
-	title,
-	...attrs
-} = Astro.props
+const { icon, title, ...attrs } = Astro.props;
 ---
 
 <div class="c-vertical-card" {...attrs}>
@@ -19,12 +15,10 @@ const {
 		<Icon name="ui/cookie" class="c-vertical-card__icon-background" />
 		<Icon name={icon} class="c-vertical-card__icon-foreground" />
 	</div>
-	<h3 class="c-vertical-card__title">
-		{title}
-	</h3>
+	<h3 class="c-vertical-card__title">{title}</h3>
 
 	<p>
-		<slot/>
+		<slot />
 	</p>
 </div>
 

@@ -7,14 +7,12 @@ import { getDocs } from "../../collectionLoaders.ts";
 export async function getStaticPaths() {
 	const docs = await getDocs();
 	return docs.map((doc) => ({
-		params: {id: doc.id.replace(/docs\/\w+\//, '')},
-		props: {doc},
+		params: { id: doc.id.replace(/docs\/\w+\//, "") },
+		props: { doc },
 	}));
 }
 
-const {doc} = Astro.props;
+const { doc } = Astro.props;
 ---
 
-<DocsLayout
-	doc={doc}
-/>
+<DocsLayout doc={doc} />

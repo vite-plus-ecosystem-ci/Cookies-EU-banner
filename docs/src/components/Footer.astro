@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { getProjects, getSocials } from "../collectionLoaders.ts";
 
-import Icon from './Icon.astro';
+import Icon from "./Icon.astro";
 
 import favicon from "../assets/images/favicon.png";
 
@@ -11,7 +11,7 @@ const openSourceProjects = await getProjects();
 
 const formatSocialWhy = (why: string | undefined) => {
 	return why?.replaceAll(/~~(.*)~~/g, '<span class="footer-link-why--hidden-on-mobile">$1</span>');
-}
+};
 ---
 
 <footer id="footer" tabindex="-1" class="footer">
@@ -21,16 +21,18 @@ const formatSocialWhy = (why: string | undefined) => {
 			<div class="footer__fullname">
 				<span>Alexandre</span> <span class="footer__name">Demode</span>
 			</div>
-			<Image src={favicon} alt="" width="48"/>
+			<Image src={favicon} alt="" width="48" />
 		</div>
 
 		<nav class="footer__section" aria-labelledby="footer-projects-title">
-			<div class="footer__section-title" id="footer-projects-title">Other Open Source projects</div>
+			<div class="footer__section-title" id="footer-projects-title">
+				Other Open Source projects
+			</div>
 			<ul>
 				{openSourceProjects.map((project) => (
 					<li>
 						<a href={project.data.url ?? project.data.githubUrl}>
-							<Icon name={project.data.icon ?? "social/github"}/>
+							<Icon name={project.data.icon ?? "social/github"} />
 							{project.data.name}
 						</a>
 						<span class="footer-link-dots"></span>
@@ -41,11 +43,13 @@ const formatSocialWhy = (why: string | undefined) => {
 		</nav>
 
 		<nav class="footer__section" aria-labelledby="footer-social-title">
-			<div class="footer__section-title" id="footer-social-title">On the Internet</div>
+			<div class="footer__section-title" id="footer-social-title">
+				On the Internet
+			</div>
 			<ul>
 				<li>
 					<a href="https://alex-d.fr">
-						<Icon name="ui/website"/>
+						<Icon name="ui/website" />
 						Website
 					</a>
 					<span class="footer-link-dots"></span>
@@ -54,13 +58,13 @@ const formatSocialWhy = (why: string | undefined) => {
 				{socials.map((social) => (
 					<li>
 						<a href={social.data.url}>
-							<Icon name={`socials/${social.id}`}/>
+							<Icon name={`socials/${social.id}`} />
 							{social.data.displayName}
 						</a>
-						{social.data.why &&
+						{social.data.why && (
 							<span class="footer-link-dots"></span>
-							<span class="footer-link-why" set:html={formatSocialWhy(social.data.why)}/>
-						}
+							<span class="footer-link-why" set:html={formatSocialWhy(social.data.why)} />
+						)}
 					</li>
 				))}
 			</ul>
@@ -142,7 +146,7 @@ const formatSocialWhy = (why: string | undefined) => {
 			}
 
 			&::after {
-				content: '';
+				content: "";
 				position: absolute;
 				bottom: -0.2rem;
 				left: -0.6rem;
@@ -239,7 +243,6 @@ const formatSocialWhy = (why: string | undefined) => {
 		}
 	}
 
-
 	@media (min-width: #{variables.$breakpoint-large-mobile}) {
 		.footer {
 			font-size: inherit;
@@ -285,8 +288,8 @@ const formatSocialWhy = (why: string | undefined) => {
 </style>
 
 <script>
-	const footer = document.querySelector<HTMLDivElement>('#footer')!;
-	const footerContent = footer.querySelector<HTMLDivElement>('.footer-content')!;
+	const footer = document.querySelector<HTMLDivElement>("#footer")!;
+	const footerContent = footer.querySelector<HTMLDivElement>(".footer-content")!;
 
 	let isParallaxUpdating = false;
 
@@ -303,7 +306,7 @@ const formatSocialWhy = (why: string | undefined) => {
 
 	const onScroll = () => {
 		if (isParallaxUpdating) {
-			return
+			return;
 		}
 
 		window.requestAnimationFrame(updateFooterParallax);
@@ -311,8 +314,8 @@ const formatSocialWhy = (why: string | undefined) => {
 	};
 
 	requestIdleCallback(() => {
-		window.addEventListener('scroll', onScroll, {passive: true});
-		window.addEventListener('resize', onScroll, {passive: true});
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll, { passive: true });
 
 		updateFooterParallax();
 	});
