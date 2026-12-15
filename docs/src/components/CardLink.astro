@@ -7,11 +7,7 @@ type Props = {
 	secondary?: boolean;
 } & HTMLAttributes<"a">;
 
-const {
-	icon,
-	secondary = false,
-	...attrs
-} = Astro.props;
+const { icon, secondary = false, ...attrs } = Astro.props;
 ---
 
 <a
@@ -47,11 +43,16 @@ const {
 		text-box-trim: trim-end;
 		text-decoration: none;
 		@include variables.squircle(variables.$border-radius-s);
-		transition: background-color 150ms, transform 150ms;
+		transition:
+			background-color 150ms,
+			transform 150ms;
 
 		&:hover,
 		&:focus-visible {
-			background-color: light-dark(color-mix(in oklch, var(--color-primary-50), white 50%), var(--color-primary-600));
+			background-color: light-dark(
+				color-mix(in oklch, var(--color-primary-50), white 50%),
+				var(--color-primary-600)
+			);
 			--link-shadow-color: light-dark(var(--color-primary-100), var(--color-primary-800));
 		}
 
@@ -77,12 +78,18 @@ const {
 
 		&--secondary {
 			color: light-dark(var(--color-primary-800), var(--color-primary-100));
-			background-color: light-dark(color-mix(var(--color-primary-50), var(--color-primary-100)), var(--color-primary-800));
+			background-color: light-dark(
+				color-mix(var(--color-primary-50), var(--color-primary-100)),
+				var(--color-primary-800)
+			);
 			--link-shadow-color: light-dark(var(--color-primary-200), var(--color-primary-900));
 
 			&:hover,
 			&:focus-visible {
-				background-color: light-dark(color-mix(in oklch, var(--color-primary-50), white 50%), var(--color-primary-700));
+				background-color: light-dark(
+					color-mix(in oklch, var(--color-primary-50), white 50%),
+					var(--color-primary-700)
+				);
 				--link-shadow-color: light-dark(var(--color-primary-100), var(--color-primary-900));
 			}
 		}
@@ -95,7 +102,10 @@ const {
 		&-background {
 			font-size: 6.4rem;
 			color: var(--link-shadow-color);
-			transition: color 150ms, rotate 1000ms ease-out, scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+			transition:
+				color 150ms,
+				rotate 1000ms ease-out,
+				scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
 		&-foreground {
@@ -104,7 +114,10 @@ const {
 			left: 50%;
 			translate: -50% -50%;
 			font-size: 3.2rem;
-			transition: color 150ms, rotate 300ms, scale 300ms;
+			transition:
+				color 150ms,
+				rotate 300ms,
+				scale 300ms;
 			transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 	}

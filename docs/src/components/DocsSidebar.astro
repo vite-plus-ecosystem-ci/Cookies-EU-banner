@@ -10,7 +10,7 @@ const baseUrl = import.meta.env.BASE_URL;
 function docToLink(doc) {
 	return {
 		title: doc.data.title,
-		href: baseUrl + "documentation" + doc.id.replace(/docs\/\w+\//, '/').replace('docs', '') + '/',
+		href: baseUrl + "documentation" + doc.id.replace(/docs\/\w+\//, "/").replace("docs", "") + "/",
 	};
 }
 
@@ -36,25 +36,23 @@ const linksByCategory: {
 ---
 
 <aside class="doc-sidebar">
-	{
-		linksByCategory.map((linkCategory) => (
-			<div class="doc-sidebar__category" class:list={{"doc-sidebar__category-with-title": linkCategory.title}}>
-				{linkCategory.title && <h3>{linkCategory.title}</h3>}
-				<ul>{
-					linkCategory.links.map((link) => (
-						<li>
-							<a
-								href={link.href}
-								class:list={{"is-current": link.href === Astro.url.pathname}}
-							>
-								{link.title}
-							</a>
-						</li>
-					))
-				}</ul>
-			</div>
-		))
-	}
+	{linksByCategory.map((linkCategory) => (
+		<div
+			class="doc-sidebar__category"
+			class:list={{ "doc-sidebar__category-with-title": linkCategory.title }}
+		>
+			{linkCategory.title && <h3>{linkCategory.title}</h3>}
+			<ul>
+				{linkCategory.links.map((link) => (
+					<li>
+						<a href={link.href} class:list={{ "is-current": link.href === Astro.url.pathname }}>
+							{link.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	))}
 </aside>
 
 <style lang="scss" is:global>

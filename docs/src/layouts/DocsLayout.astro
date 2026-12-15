@@ -6,27 +6,21 @@ import Layout from "./Layout.astro";
 import DocsSidebar from "../components/DocsSidebar.astro";
 
 type Props = {
-	doc: CollectionEntry<Collection.DOCS>
-}
+	doc: CollectionEntry<Collection.DOCS>;
+};
 
-const {
-	doc
-} = Astro.props;
+const { doc } = Astro.props;
 
-const {
-	title,
-} = doc.data;
-const {Content} = await render(doc);
+const { title } = doc.data;
+const { Content } = await render(doc);
 ---
 
-<Layout
-	title={`${title} — Cookies EU banner`}
->
+<Layout title={`${title} — Cookies EU banner`}>
 	<div class="docs-layout">
 		<DocsSidebar />
 		<div class="docs-layout__content">
 			<section class="m-section">
-				<Content/>
+				<Content />
 				<slot />
 			</section>
 		</div>
