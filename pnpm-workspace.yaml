@@ -19,8 +19,8 @@ catalog:
   sharp: ^0.35.4
   subset-font: ^2.7.0
   typescript: npm:typescript-native-bridge@^6.0.3-bridge.18.tsgo.7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91
-  vite-plus: 0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91
+  vite: npm:@voidzero-dev/vite-plus-core@0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f
+  vite-plus: 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f
   vitest: 5.1.2
 
 catalogMode: strict
@@ -28,16 +28,25 @@ catalogMode: strict
 linkWorkspacePackages: true
 
 minimumReleaseAgeExclude:
-  - "@voidzero-dev/vite-plus-core@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-darwin-arm64@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-darwin-x64@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-linux-arm64-gnu@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-linux-arm64-musl@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-linux-x64-gnu@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-linux-x64-musl@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-win32-arm64-msvc@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - "@voidzero-dev/vite-plus-win32-x64-msvc@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91"
-  - vite-plus@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91
+  - "@voidzero-dev/vite-plus-core@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-darwin-arm64@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-darwin-x64@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f"
+  - vite-plus@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91 || 0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f
+  - "@tsrs/darwin-arm64@7.1.0-rc.5"
+  - "@tsrs/darwin-x64@7.1.0-rc.5"
+  - "@tsrs/linux-arm64-gnu@7.1.0-rc.5"
+  - "@tsrs/linux-arm64-musl@7.1.0-rc.5"
+  - "@tsrs/linux-x64-gnu@7.1.0-rc.5"
+  - "@tsrs/linux-x64-musl@7.1.0-rc.5"
+  - "@tsrs/win32-arm64@7.1.0-rc.5"
+  - "@tsrs/win32-x64@7.1.0-rc.5"
+  - tsrs@7.1.0-rc.5
 
 overrides:
   vite@*: "catalog:"
