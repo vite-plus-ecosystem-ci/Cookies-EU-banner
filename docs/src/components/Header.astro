@@ -1,35 +1,32 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
 
 import Icon from "./Icon.astro";
 import mascot from "../assets/images/cookies-eu-banner-mascot.png";
 
 type Props = {
-	showMascot?: boolean,
-}
+	showMascot?: boolean;
+};
 
-const {
-	showMascot = true,
-} = Astro.props
+const { showMascot = true } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <header class="c-header">
-	<a
-		href={baseUrl}
-		class="c-header__title"
-	>
-		{showMascot && <Image
-			src={mascot}
-			alt=""
-			width="72"
-			densities={[1, 2]}
-			class="c-header__mascot"
-			aria-hidden="true"
-			loading="eager"
-			fetchpriority="high"
-		/>}
+	<a href={baseUrl} class="c-header__title">
+		{showMascot && (
+			<Image
+				src={mascot}
+				alt=""
+				width="72"
+				densities={[1, 2]}
+				class="c-header__mascot"
+				aria-hidden="true"
+				loading="eager"
+				fetchpriority="high"
+			/>
+		)}
 		<span class="c-header__title-parts">
 			<span>Cookies</span> <span>EU</span> <span>Banner</span>
 		</span>
@@ -40,28 +37,28 @@ const baseUrl = import.meta.env.BASE_URL;
 			<li>
 				<a
 					href={baseUrl + "documentation/"}
-					class:list={{"is-current": Astro.url.pathname.startsWith(baseUrl + "documentation/")}}
+					class:list={{ "is-current": Astro.url.pathname.startsWith(baseUrl + "documentation/") }}
 				>
-					<Icon name="ui/documentation"/>
+					<Icon name="ui/documentation" />
 					Documentation
 				</a>
 			</li>
 			<li>
 				<a
 					href={baseUrl + "demo/"}
-					class:list={{"is-current": Astro.url.pathname.startsWith(baseUrl + "demo/")}}
+					class:list={{ "is-current": Astro.url.pathname.startsWith(baseUrl + "demo/") }}
 				>
-					<Icon name="ui/demo"/>
+					<Icon name="ui/demo" />
 					Demo
 				</a>
 			</li>
 			<li>
 				<a href="https://github.com/Alex-D/Cookies-EU-Banner/">
-					<Icon name="social/github"/>
+					<Icon name="social/github" />
 					GitHub
 					<span class="github-stars">
 						<span id="github-stars-count">450</span>
-						<Icon name="ui/star"/>
+						<Icon name="ui/star" />
 					</span>
 				</a>
 			</li>
@@ -97,7 +94,8 @@ const baseUrl = import.meta.env.BASE_URL;
 			width: variables.$border-radius-m * 2;
 			aspect-ratio: 1;
 			border-top-right-radius: variables.$border-radius-m;
-			box-shadow: #{variables.$border-radius-m} -#{variables.$border-radius-m} 0 #{variables.$border-radius-m} var(--color-border);
+			box-shadow: #{variables.$border-radius-m} -#{variables.$border-radius-m} 0
+				#{variables.$border-radius-m} var(--color-border);
 			pointer-events: none;
 
 			@supports (corner-shape: squircle) {
@@ -226,14 +224,14 @@ const baseUrl = import.meta.env.BASE_URL;
 		}
 
 		const date = new Date();
-		const starsKey = 'stars_' + date.getDay() + '_' + date.getMonth() + '_' + date.getFullYear();
+		const starsKey = "stars_" + date.getDay() + "_" + date.getMonth() + "_" + date.getFullYear();
 		const stars = localStorage.getItem(starsKey);
 		if (stars) {
 			setStarsCount(stars);
 			return;
 		}
 
-		fetch('https://api.github.com/repos/Alex-D/Cookies-EU-banner').then((response) => {
+		fetch("https://api.github.com/repos/Alex-D/Cookies-EU-banner").then((response) => {
 			response.json().then((body) => {
 				const stars = body.stargazers_count;
 				localStorage.clear();

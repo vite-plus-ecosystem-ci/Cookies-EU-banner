@@ -8,12 +8,13 @@ const iconFiles: Record<string, string> = import.meta.glob("../assets/icons/**/*
 	query: "?raw",
 });
 
-const iconPathToName = (iconPath: string) => iconPath.replace('../assets/icons/', '').replace('.svg', '');
+const iconPathToName = (iconPath: string) =>
+	iconPath.replace("../assets/icons/", "").replace(".svg", "");
 
 const defaultSlotHTML = await Astro.slots.render("default");
 
 const spritesheetIconFiles = Object.fromEntries(
-	Object.entries(iconFiles).filter(([iconPath]) => usedIconNames.has(iconPathToName(iconPath)))
+	Object.entries(iconFiles).filter(([iconPath]) => usedIconNames.has(iconPathToName(iconPath))),
 );
 
 const spritesheet = iconsToSpritesheet(spritesheetIconFiles);
